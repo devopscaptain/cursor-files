@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e", "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}"
+      }
+    },
+    "kubernetes": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-kubernetes"
+      ],
+      "env": {
+        "KUBECONFIG": "${HOME}/.kube/config"
+      }
+    },
+    "terraform": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-terraform"
+      ],
+      "env": {
+        "TF_WORKSPACE_DIR": "${TERRAFORM_WORKSPACE_DIR}"
+      }
+    },
+    "aws-cost": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cost-analysis-mcp-server"
+      ],
+      "env": {
+        "AWS_PROFILE": "${AWS_READONLY_PROFILE}",
+        "AWS_REGION": "${AWS_REGION}"
+      }
+    }
+  }
+}
